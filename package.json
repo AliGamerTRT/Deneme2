@@ -1,0 +1,14 @@
+{
+  "name": "liquid-thoughts-explainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A deterministic liquid-glass explainer for why negative thoughts linger.",
+  "scripts": {
+    "render": "node tools/render.js"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@sparticuz/chromium": "^158.0.0",
+    "playwright-core": "^1.65.1"
+  }
+}

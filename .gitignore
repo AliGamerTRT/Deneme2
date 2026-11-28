@@ -1,0 +1,7 @@
+node_modules/
+out/frames/
+out/visual.mp4
+out/music.wav
+out/sfx.wav
+.DS_Store
+*.log
