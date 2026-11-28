@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sıvı Cam — Zihin Neden Kötü Şeylere Takılır?</title>
+  <style>
+    :root {
+      --ink: #07101f;
+      --ink-2: #0a1628;
+      --line: rgba(184, 214, 255, .18);
+      --muted: #8da2bf;
+      --paper: #f2f7ff;
+      --aqua: #65d9d3;
+      --blue: #599cff;
+      --lav: #b8abff;
+      --peach: #ffc7ab;
+      --red: #ff8d80;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #050b16; color: var(--paper); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+    body { display: flex; justify-content: center; }
+    .app { width: min(100%, 1220px); padding: 26px 24px 30px; }
+    .masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0 auto 18px; max-width: 1080px; }
+    .brand { display: flex; align-items: center; gap: 12px; letter-spacing: .14em; font-size: 11px; text-transform: uppercase; color: #b7c6dc; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 50%; position: relative; border: 1px solid rgba(101,217,211,.7); box-shadow: 0 0 22px rgba(101,217,211,.22), inset 7px -4px 15px rgba(89,156,255,.28); }
+    .brand-mark::after { content: ""; position: absolute; inset: 5px 7px 7px 5px; border: 1px solid rgba(255,255,255,.66); border-radius: 50%; transform: rotate(-34deg); }
+    .ready { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(101,217,211,.24); padding: 8px 11px; border-radius: 999px; color: #a7ebe2; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; background: rgba(13,29,49,.46); }
+    .ready-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 10px var(--aqua); }
+    .stage-shell { position: relative; width: min(100%, 540px); margin: 0 auto; border-radius: 24px; padding: 1px; background: linear-gradient(145deg, rgba(255,255,255,.32), rgba(89,156,255,.13) 34%, rgba(101,217,211,.35) 78%, rgba(255,255,255,.08)); box-shadow: 0 28px 80px rgba(0,0,0,.42), 0 0 0 1px rgba(255,255,255,.05); }
+    .stage-wrap { overflow: hidden; border-radius: 23px; background: #091222; line-height: 0; }
+    #stage { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; background: #091222; }
+    .controls { width: min(100%, 540px); margin: 14px auto 0; padding: 13px 14px 12px; border: 1px solid rgba(188,218,255,.14); border-radius: 18px; background: linear-gradient(145deg, rgba(15,31,53,.83), rgba(8,17,31,.88)); box-shadow: 0 14px 40px rgba(0,0,0,.26); }
+    .transport { display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: 9px; }
+    button { appearance: none; border: 1px solid rgba(189,220,255,.18); color: var(--paper); background: rgba(255,255,255,.06); font: inherit; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+    button:hover { border-color: rgba(101,217,211,.58); background: rgba(101,217,211,.1); }
+    button:active { transform: translateY(1px); }
+    .icon-btn { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; }
+    .play-btn { background: linear-gradient(135deg, rgba(101,217,211,.26), rgba(89,156,255,.22)); border-color: rgba(101,217,211,.36); }
+    #timeline { width: 100%; accent-color: var(--aqua); height: 3px; }
+    .time { min-width: 72px; text-align: right; font-variant-numeric: tabular-nums; color: #b9c8dc; font-size: 11px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .tool-group { display: flex; align-items: center; gap: 7px; }
+    .tool-btn { border-radius: 999px; padding: 7px 10px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #c2d0e4; }
+    .tool-btn.active { border-color: rgba(101,217,211,.48); color: #b2f4e8; background: rgba(101,217,211,.09); }
+    .export { border-radius: 999px; padding: 8px 13px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #07131e; border-color: transparent; background: linear-gradient(100deg, #b4f0e6, #82baff); }
+    .export:hover { background: linear-gradient(100deg, #d3fff8, #a5ceff); }
+    .volume { display: inline-flex; align-items: center; gap: 7px; color: #8296b3; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+    #voiceVolume { width: 70px; accent-color: var(--aqua); }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(190,215,245,.1); color: #8297b4; font-size: 10px; }
+    .meta-row strong { color: #bed0e7; font-weight: 500; }
+    .file-label { cursor: pointer; color: #a5c8ff; }
+    .file-label:hover { color: #d2e2ff; }
+    #voiceFile { display: none; }
+    .status { min-height: 14px; color: #8095b1; font-size: 10px; letter-spacing: .02em; }
+    body.render-mode { width: 1080px; min-width: 1080px; overflow: hidden; }
+    body.render-mode .app { width: 1080px; padding: 0; }
+    body.render-mode .masthead, body.render-mode .controls { display: none; }
+    body.render-mode .stage-shell { width: 1080px; margin: 0; border: 0; padding: 0; border-radius: 0; box-shadow: none; }
+    body.render-mode .stage-wrap { border-radius: 0; }
+    body.render-mode #stage { width: 1080px; height: 1920px; }
+    @media (max-width: 650px) {
+      .app { padding: 14px 10px 22px; }
+      .masthead { margin-bottom: 12px; }
+      .ready { padding: 7px 9px; }
+      .controls { margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"></span><span>Liquid Thoughts / 01</span></div>
+      <div class="ready"><span class="ready-dot"></span><span id="readyText">voiceover hazırlanıyor</span></div>
+    </header>
+    <section class="stage-shell" aria-label="Animasyon önizlemesi">
+      <div class="stage-wrap"><canvas id="stage" width="1080" height="1920"></canvas></div>
+    </section>
+    <section class="controls" aria-label="Oynatma kontrolleri">
+      <div class="transport">
+        <button class="icon-btn" id="restart" title="Başa dön">↺</button>
+        <button class="icon-btn play-btn" id="play" title="Oynat / duraklat">▶</button>
+        <input id="timeline" type="range" min="0" max="60" step="0.001" value="0" aria-label="Zaman çizgisi">
+        <span class="time" id="timeLabel">00:00 / 01:00</span>
+        <button class="icon-btn" id="mute" title="Sesi kapat">◉</button>
+      </div>
+      <div class="toolbar">
+        <div class="tool-group">
+          <button class="tool-btn active" id="musicToggle">♫ Müzik</button>
+          <button class="tool-btn active" id="sfxToggle">✦ Efekt</button>
+          <label class="volume">Ses <input id="voiceVolume" type="range" min="0" max="1" value="0.92" step="0.01" aria-label="Anlatım sesi"></label>
+        </div>
+        <button class="export" id="export">Export Video</button>
+      </div>
+      <div class="meta-row">
+        <span id="status" class="status">Sahne hazır — sesi açmak için oynatın.</span>
+        <label class="file-label" for="voiceFile">Ses dosyasını değiştir <input id="voiceFile" type="file" accept="audio/*"></label>
+      </div>
+    </section>
+  </main>
+  <audio id="voiceover" preload="metadata"></audio>
+
+  <script>
+  'use strict';
+
+  // ================================================================
+  // PROJECT INPUT — edit project settings only in this object.
+  // ================================================================
+  const PROJECT_CONFIG = Object.freeze({
+    topic: 'Neden kötü şeyleri daha çok düşünürüz?',
+    storyboard: false,
+    voiceover: true,
+    subtitles: false,
+    durationWithoutVoiceover: 60,
+    format: 'vertical',
+    width: 1080,
+    height: 1920,
+    fps: 30,
+    style: 'cinematic liquid glass infographic',
+    soundEffects: true,
+    backgroundMusic: true,
+    finalVideoFormat: 'MP4',
+    audioFile: 'ElevenLabs_2026-11-28T00_08_49_Jason - Energetic, Joyful and Friendly_eleven_v4.mp3'
+  });
+
+  const W = PROJECT_CONFIG.width;
+  const H = PROJECT_CONFIG.height;
+  const TAU = Math.PI * 2;
+  const urlParams = new URLSearchParams(window.location.search);
+  const renderMode = urlParams.get('render') === '1';
+  const renderScale = renderMode ? Math.max(.25, Math.min(1, Number(urlParams.get('scale')) || 1)) : 1;
+  if (renderMode) document.body.classList.add('render-mode');
+
+  const canvas = document.getElementById('stage');
+  canvas.width = Math.round(W * renderScale);
+  canvas.height = Math.round(H * renderScale);
+  if (renderMode) {
+    const cssW = `${Math.round(W * renderScale)}px`;
+    const cssH = `${Math.round(H * renderScale)}px`;
+    document.body.style.width = cssW;
+    document.body.style.minWidth = cssW;
+    document.querySelector('.app').style.width = cssW;
+    document.querySelector('.stage-shell').style.width = cssW;
+    document.querySelector('.stage-wrap').style.width = cssW;
+    canvas.style.width = cssW;
+    canvas.style.height = cssH;
+  }
+  const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
+  const backCanvas = document.createElement('canvas');
+  backCanvas.width = Math.round(W * renderScale);
+  backCanvas.height = Math.round(H * renderScale);
+  const back = backCanvas.getContext('2d', { alpha: false, desynchronized: true });
+  ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
+  back.setTransform(renderScale, 0, 0, renderScale, 0, 0);
+  const audio = document.getElementById('voiceover');
+  const palette = {
+    ink: '#0a1120', deep: '#15243c', porcelain: '#f2f7ff', blue: '#599cff',
+    aqua: '#65d9d3', lavender: '#b8abff', peach: '#ffc7ab', white: '#ffffff',
+    red: '#ff8d80', dim: '#8196b7', line: 'rgba(170, 201, 242, .20)'
+  };
+
+  let state = {
+    current: 0,
+    duration: Number(urlParams.get('duration')) || PROJECT_CONFIG.durationWithoutVoiceover,
+    playing: false,
+    exporting: false,
+    musicOn: PROJECT_CONFIG.backgroundMusic,
+    sfxOn: PROJECT_CONFIG.soundEffects,
+    muted: false,
+    voiceVolume: .92,
+    nextSfx: 0,
+    audioReady: false,
+    audioObjectUrl: null
+  };
+
+  const audioPath = './' + encodeURI(PROJECT_CONFIG.audioFile);
+  audio.src = audioPath;
+
+  const $ = (id) => document.getElementById(id);
+  const timeline = $('timeline');
+  const timeLabel = $('timeLabel');
+  const playButton = $('play');
+  const statusEl = $('status');
+  const readyText = $('readyText');
+  const musicToggle = $('musicToggle');
+  const sfxToggle = $('sfxToggle');
+  const muteButton = $('mute');
+  const exportButton = $('export');
+  const voiceVolume = $('voiceVolume');
+
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const smoother = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+  const easeOut = (t) => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInOut = (t) => { t = clamp(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  const phase = (t, a, b) => clamp((t - a) / Math.max(.0001, b - a));
+  const fadeBand = (t, a, b, feather = .025) => clamp(Math.min((t - a) / feather, (b - t) / feather, 1));
+  const rgba = (hex, alpha) => {
+    const h = hex.replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+  };
+  const fmtTime = (seconds) => {
+    seconds = Math.max(0, seconds || 0);
+    const m = Math.floor(seconds / 60).toString().padStart(2, '0');
+    const s = Math.floor(seconds % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  function text(str, x, y, size, color = palette.porcelain, weight = 500, align = 'left', alpha = 1, tracking = 0) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = color;
+    ctx.font = `${weight} ${size}px Arial, Helvetica, sans-serif`;
+    ctx.textBaseline = 'top';
+    if (!tracking) {
+      ctx.textAlign = align;
+      ctx.fillText(str, x, y);
+      ctx.restore();
+      return;
+    }
+    const chars = Array.from(str);
+    const widths = chars.map(ch => ctx.measureText(ch).width);
+    const total = widths.reduce((sum, n) => sum + n, 0) + tracking * Math.max(0, chars.length - 1);
+    let cursor = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+    ctx.textAlign = 'left';
+    chars.forEach((ch, i) => { ctx.fillText(ch, cursor, y); cursor += widths[i] + tracking; });
+    ctx.restore();
+  }
+
+  function wrapText(str, maxWidth, size, weight = 500) {
+    ctx.save();
+    ctx.font = `${weight} ${size}px Arial, Helvetica, sans-serif`;
+    const lines = [];
+    let line = '';
+    str.split(/\s+/).forEach(word => {
+      const test = line ? `${line} ${word}` : word;
+      if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = word; }
+      else line = test;
+    });
+    if (line) lines.push(line);
+    ctx.restore();
+    return lines;
+  }
+
+  function paragraph(str, x, y, maxWidth, size, color = palette.porcelain, weight = 500, lineHeight = 1.35, alpha = 1) {
+    const lines = wrapText(str, maxWidth, size, weight);
+    lines.forEach((line, i) => text(line, x, y + i * size * lineHeight, size, color, weight, 'left', alpha));
+    return lines.length * size * lineHeight;
+  }
+
+  function roundPath(target, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    target.beginPath();
+    target.moveTo(x + r, y);
+    target.arcTo(x + w, y, x + w, y + h, r);
+    target.arcTo(x + w, y + h, x, y + h, r);
+    target.arcTo(x, y + h, x, y, r);
+    target.arcTo(x, y, x + w, y, r);
+    target.closePath();
+  }
+
+  function line(target, x1, y1, x2, y2, color, width = 1, alpha = 1, dash = []) {
+    target.save();
+    target.globalAlpha = alpha;
+    target.strokeStyle = color;
+    target.lineWidth = width;
+    target.setLineDash(dash);
+    target.beginPath();
+    target.moveTo(x1, y1);
+    target.lineTo(x2, y2);
+    target.stroke();
+    target.restore();
+  }
+
+  function curve(target, points, color, width = 1, alpha = 1, dash = []) {
+    target.save();
+    target.globalAlpha = alpha;
+    target.strokeStyle = color;
+    target.lineWidth = width;
+    target.setLineDash(dash);
+    target.beginPath();
+    target.moveTo(points[0][0], points[0][1]);
+    if (points.length === 4) target.bezierCurveTo(...points[1], ...points[2], ...points[3]);
+    else for (let i = 1; i < points.length; i++) target.lineTo(points[i][0], points[i][1]);
+    target.stroke();
+    target.restore();
+  }
+
+  function dot(target, x, y, r, color, alpha = 1, glow = 0) {
+    target.save();
+    target.globalAlpha = alpha;
+    if (glow) { target.shadowColor = color; target.shadowBlur = glow; }
+    target.fillStyle = color;
+    target.beginPath();
+    target.arc(x, y, r, 0, TAU);
+    target.fill();
+    target.restore();
+  }
+
+  function arrow(target, x1, y1, x2, y2, color, width = 2, alpha = 1, head = 10) {
+    target.save();
+    target.globalAlpha = alpha;
+    target.strokeStyle = color;
+    target.fillStyle = color;
+    target.lineWidth = width;
+    target.beginPath(); target.moveTo(x1, y1); target.lineTo(x2, y2); target.stroke();
+    const a = Math.atan2(y2 - y1, x2 - x1);
+    target.beginPath();
+    target.moveTo(x2, y2);
+    target.lineTo(x2 - head * Math.cos(a - .48), y2 - head * Math.sin(a - .48));
+    target.lineTo(x2 - head * Math.cos(a + .48), y2 - head * Math.sin(a + .48));
+    target.closePath(); target.fill();
+    target.restore();
+  }
+
+  function labelPill(str, x, y, options = {}) {
+    const size = options.size || 16;
+    const padX = options.padX || 16;
+    const padY = options.padY || 9;
+    const color = options.color || palette.porcelain;
+    const border = options.border || rgba(palette.white, .18);
+    const bg = options.bg || rgba(palette.white, .06);
+    const weight = options.weight || 600;
+    ctx.save();
+    ctx.font = `${weight} ${size}px Arial, Helvetica, sans-serif`;
+    const w = ctx.measureText(str).width + padX * 2;
+    const h = size + padY * 2 - 2;
+    roundPath(ctx, x, y, w, h, h / 2);
+    ctx.fillStyle = bg; ctx.fill();
+    ctx.strokeStyle = border; ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+    text(str, x + w / 2, y + padY - 1, size, color, weight, 'center', 1, options.tracking || 0);
+    return { w, h };
+  }
+
+  function sectionMarker(num, title, alpha = 1) {
+    text(`${String(num).padStart(2, '0')}  /  05`, 78, 146, 14, palette.aqua, 700, 'left', alpha, 3.2);
+    text(title, 78, 184, 14, rgba(palette.porcelain, .65), 500, 'left', alpha, 1.6);
+    line(ctx, 78, 219, 290, 219, palette.aqua, 2, .45 * alpha);
+  }
+
+  function titleLines(lines, y, size, alpha = 1, color = palette.porcelain) {
+    lines.forEach((str, i) => text(str, 78, y + i * (size * 1.02), size, color, 700, 'left', alpha, -1.2));
+  }
+
+  function radialGlow(target, x, y, r, color, alpha = .25) {
+    const g = target.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, rgba(color, alpha));
+    g.addColorStop(.45, rgba(color, alpha * .22));
+    g.addColorStop(1, rgba(color, 0));
+    target.fillStyle = g;
+    target.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  function drawBaseBackdrop(target, u) {
+    const bg = target.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#081322');
+    bg.addColorStop(.48, '#0b182c');
+    bg.addColorStop(1, '#07101f');
+    target.fillStyle = bg;
+    target.fillRect(0, 0, W, H);
+
+    radialGlow(target, 830 + Math.sin(u * TAU) * 120, 300, 550, palette.blue, .19);
+    radialGlow(target, 150 + Math.cos(u * TAU * .8) * 90, 1320, 640, palette.aqua, .12);
+    radialGlow(target, 650, 1640 + Math.sin(u * TAU * 1.7) * 100, 480, palette.lavender, .08);
+
+    target.save();
+    target.globalAlpha = .24;
+    target.strokeStyle = '#5d84b5';
+    target.lineWidth = 1;
+    for (let y = 76; y < H; y += 78) {
+      const drift = Math.sin(u * TAU * .55 + y * .008) * 8;
+      target.beginPath(); target.moveTo(0, y + drift); target.lineTo(W, y + drift * .35); target.stroke();
+    }
+    for (let x = -40; x < W + 40; x += 78) {
+      const drift = Math.cos(u * TAU * .45 + x * .01) * 10;
+      target.beginPath(); target.moveTo(x + drift, 0); target.lineTo(x - drift * .45, H); target.stroke();
+    }
+    target.restore();
+
+    // Perspective traces make the refraction legible without turning the background into noise.
+    target.save();
+    target.globalAlpha = .28;
+    target.strokeStyle = palette.blue;
+    target.lineWidth = 1.2;
+    for (let i = 0; i < 7; i++) {
+      const y = 390 + i * 220;
+      target.beginPath();
+      target.moveTo(-40, y + 90 * Math.sin(u * TAU + i));
+      target.bezierCurveTo(260, y - 160, 760, y + 180, 1120, y - 70 * Math.cos(u * 4 + i));
+      target.stroke();
+    }
+    target.restore();
+
+    // Quiet coordinate marks anchor the cinematic space.
+    textOn(target, '01', 74, 55, 11, rgba(palette.porcelain, .4), 700, 2.4);
+    textOn(target, 'SİNYAL / DİKKAT / SEÇİM', W - 74, 55, 10, rgba(palette.porcelain, .34), 600, 1.4, 'right');
+    line(target, 74, 82, W - 74, 82, palette.white, 1, .12);
+    line(target, 74, H - 90, W - 74, H - 90, palette.white, 1, .12);
+  }
+
+  function textOn(target, str, x, y, size, color, weight = 500, tracking = 0, align = 'left') {
+    target.save();
+    target.fillStyle = color;
+    target.font = `${weight} ${size}px Arial, Helvetica, sans-serif`;
+    target.textBaseline = 'top';
+    if (!tracking) { target.textAlign = align; target.fillText(str, x, y); target.restore(); return; }
+    const chars = Array.from(str);
+    const widths = chars.map(ch => target.measureText(ch).width);
+    const total = widths.reduce((s, n) => s + n, 0) + tracking * Math.max(0, chars.length - 1);
+    let cursor = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+    target.textAlign = 'left';
+    chars.forEach((ch, i) => { target.fillText(ch, cursor, y); cursor += widths[i] + tracking; });
+    target.restore();
+  }
+
+  function underlayOpening(target, u, alpha) {
+    target.save(); target.globalAlpha = alpha;
+    const cx = 550, cy = 1030;
+    for (let i = 0; i < 5; i++) {
+      target.strokeStyle = i % 2 ? palette.aqua : palette.blue;
+      target.lineWidth = 1;
+      target.beginPath(); target.ellipse(cx, cy, 180 + i * 86, 94 + i * 36, -.14 + i * .05, 0, TAU); target.stroke();
+    }
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * TAU + u * TAU * .14;
+      const rr = 260 + 34 * Math.sin(i * 7.2);
+      dot(target, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .48, 4 + (i % 3), i % 3 === 0 ? palette.peach : palette.blue, .82, 10);
+    }
+    curve(target, [[78, 870], [270, 770], [360, 1250], [1020, 1110]], palette.peach, 2, .65);
+    curve(target, [[54, 1210], [280, 1360], [750, 790], [1080, 960]], palette.aqua, 2, .42);
+    textOn(target, 'DÜŞÜNCE', 170, 765, 12, rgba(palette.porcelain, .42), 700, 2.4);
+    textOn(target, 'SİNYAL', 810, 1155, 12, rgba(palette.peach, .52), 700, 2.4);
+    target.restore();
+  }
+
+  function underlayThreat(target, u, alpha) {
+    target.save(); target.globalAlpha = alpha;
+    const cx = 540, cy = 1050;
+    for (let r = 90; r <= 430; r += 85) {
+      target.strokeStyle = r === 260 ? rgba(palette.peach, .55) : rgba(palette.blue, .3);
+      target.lineWidth = r === 260 ? 2 : 1;
+      target.beginPath(); target.arc(cx, cy, r, 0, TAU); target.stroke();
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * TAU + u * TAU * .2;
+      line(target, cx, cy, cx + Math.cos(a) * 430, cy + Math.sin(a) * 430, palette.blue, 1, .3);
+    }
+    const sweep = u * TAU * 3.5;
+    target.save(); target.translate(cx, cy); target.rotate(sweep);
+    const sweepGrad = target.createLinearGradient(0, 0, 420, 0);
+    sweepGrad.addColorStop(0, rgba(palette.aqua, .18)); sweepGrad.addColorStop(1, rgba(palette.aqua, 0));
+    target.fillStyle = sweepGrad; target.beginPath(); target.moveTo(0, 0); target.arc(0, 0, 420, -.14, .14); target.closePath(); target.fill(); target.restore();
+    const nodes = [[-292,-132,palette.peach,'BELİRSİZLİK'], [254,-160,palette.red,'KAYIP'], [320,165,palette.blue,'KONTROL'], [-228,206,palette.lavender,'SORU']];
+    nodes.forEach(([dx, dy, col, label]) => { dot(target, cx + dx, cy + dy, 12, col, .95, 18); line(target, cx + dx, cy + dy, cx + dx * .35, cy + dy * .35, col, 1, .5); textOn(target, label, cx + dx + 22, cy + dy - 8, 12, rgba(palette.porcelain, .48), 600, 1.5); });
+    dot(target, cx, cy, 18, palette.aqua, .95, 26);
+    target.restore();
+  }
+
+  function underlayBias(target, u, alpha) {
+    target.save(); target.globalAlpha = alpha;
+    const y = 1100;
+    line(target, 150, y, 930, y, rgba(palette.porcelain, .55), 3);
+    line(target, 540, y - 24, 540, y + 160, rgba(palette.porcelain, .32), 2);
+    target.save(); target.translate(540, y); target.rotate(-.1 + .16 * Math.sin(u * TAU));
+    line(target, -290, 0, 0, 0, palette.blue, 8, .6);
+    line(target, 0, 0, 284, 0, palette.peach, 8, .78);
+    dot(target, -290, 0, 22, palette.blue, .9, 20);
+    dot(target, 284, 0, 36, palette.peach, .95, 24);
+    target.restore();
+    target.beginPath(); target.moveTo(450, y + 160); target.lineTo(630, y + 160); target.lineTo(540, y - 10); target.closePath(); target.fillStyle = rgba(palette.white, .11); target.fill();
+    target.strokeStyle = rgba(palette.white, .3); target.stroke();
+    textOn(target, 'İŞARET', 164, y + 70, 12, rgba(palette.blue, .7), 700, 2.1);
+    textOn(target, 'TEHDİT SİNYALİ', 724, y + 70, 12, rgba(palette.peach, .76), 700, 2.1);
+    for (let i = 0; i < 9; i++) { dot(target, 160 + i * 88, 790 + 18 * Math.sin(i * 2.2 + u * 4), 3, i % 3 ? palette.blue : palette.aqua, .5, 8); }
+    target.restore();
+  }
+
+  function underlayLoop(target, u, alpha) {
+    target.save(); target.globalAlpha = alpha;
+    const cx = 540, cy = 1050, rx = 350, ry = 265;
+    target.strokeStyle = rgba(palette.blue, .5); target.lineWidth = 3;
+    target.beginPath(); target.ellipse(cx, cy, rx, ry, -.12, 0, TAU); target.stroke();
+    target.strokeStyle = rgba(palette.aqua, .35); target.lineWidth = 1;
+    target.beginPath(); target.ellipse(cx, cy, rx + 56, ry + 44, -.12, 0, TAU); target.stroke();
+    const nodes = [
+      [cx, cy - ry, 'OLAY', palette.peach],
+      [cx + rx, cy, 'YORUM', palette.lavender],
+      [cx, cy + ry, 'ALARM', palette.red],
+      [cx - rx, cy, 'TEKRAR', palette.aqua]
+    ];
+    nodes.forEach(([x, y, label, col], i) => {
+      dot(target, x, y, 18, col, .96, 22);
+      textOn(target, label, x, y + (i === 0 ? -54 : i === 2 ? 34 : -9), 13, rgba(palette.porcelain, .72), 700, 1.8, i === 1 ? 'right' : i === 3 ? 'left' : 'center');
+    });
+    const moving = (u * 3.6) % 1;
+    const a = moving * TAU - Math.PI / 2;
+    dot(target, cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, 9, palette.white, .95, 18);
+    arrow(target, cx + 98, cy - 260, cx + 175, cy - 214, palette.peach, 2, .76, 10);
+    arrow(target, cx + 296, cy + 100, cx + 230, cy + 176, palette.lavender, 2, .76, 10);
+    arrow(target, cx - 102, cy + 260, cx - 178, cy + 215, palette.red, 2, .76, 10);
+    arrow(target, cx - 296, cy - 102, cx - 232, cy - 178, palette.aqua, 2, .76, 10);
+    target.restore();
+  }
+
+  function underlayBreak(target, u, alpha) {
+    target.save(); target.globalAlpha = alpha;
+    const cy = 1060;
+    curve(target, [[70, cy], [310, cy], [380, cy], [510, cy]], palette.lavender, 4, .8);
+    curve(target, [[510, cy], [590, cy - 160], [750, cy - 240], [945, cy - 270]], palette.aqua, 4, .78);
+    curve(target, [[510, cy], [650, cy], [780, cy + 12], [960, cy + 8]], palette.blue, 4, .78);
+    curve(target, [[510, cy], [610, cy + 180], [760, cy + 250], [946, cy + 280]], palette.peach, 4, .78);
+    dot(target, 510, cy, 20, palette.white, .95, 24);
+    [[945, cy - 270, palette.aqua], [960, cy + 8, palette.blue], [946, cy + 280, palette.peach]].forEach(([x, y, col]) => { dot(target, x, y, 17, col, .96, 22); });
+    for (let i = 0; i < 20; i++) {
+      const x = 95 + i * 42;
+      dot(target, x, cy + 7 * Math.sin(i + u * 5), i % 4 === 0 ? 5 : 2, palette.white, .45);
+    }
+    target.restore();
+  }
+
+  function underlayResolve(target, u, alpha) {
+    target.save(); target.globalAlpha = alpha;
+    const cx = 540, cy = 1090;
+    for (let i = 0; i < 5; i++) {
+      target.strokeStyle = i % 2 ? rgba(palette.aqua, .36) : rgba(palette.blue, .38);
+      target.lineWidth = i === 0 ? 2 : 1;
+      target.beginPath(); target.arc(cx, cy, 160 + i * 68, 0, TAU); target.stroke();
+    }
+    curve(target, [[80, 960], [330, 880 + Math.sin(u * 4) * 34], [730, 1230], [1020, 1020 + Math.cos(u * 3) * 30]], palette.aqua, 3, .48);
+    curve(target, [[80, 1210], [360, 1290], [690, 900], [1020, 1150]], palette.lavender, 2, .34);
+    dot(target, cx, cy, 24, palette.aqua, .9, 28);
+    target.restore();
+  }
+
+  function renderUnderlay(u) {
+    drawBaseBackdrop(back, u);
+    const a1 = fadeBand(u, 0, .19, .025);
+    const a2 = fadeBand(u, .12, .36, .035);
+    const a3 = fadeBand(u, .30, .55, .035);
+    const a4 = fadeBand(u, .49, .73, .035);
+    const a5 = fadeBand(u, .67, .91, .035);
+    const a6 = fadeBand(u, .85, 1.02, .035);
+    underlayOpening(back, u, a1);
+    underlayThreat(back, u, a2);
+    underlayBias(back, u, a3);
+    underlayLoop(back, u, a4);
+    underlayBreak(back, u, a5);
+    underlayResolve(back, u, a6);
+  }
+
+  function lensPath(target, x, y, rx, ry) {
+    target.beginPath(); target.ellipse(x, y, rx, ry, 0, 0, TAU); target.closePath();
+  }
+
+  // Screen-space optical displacement: the source backdrop is re-sampled in curved
+  // horizontal bands. This is intentionally not a blur-only card; grid lines, paths,
+  // and dots visibly magnify and bend inside the lens.
+  function refractiveLens(source, x, y, rx, ry, options = {}) {
+    const strength = options.strength ?? .18;
+    const tint = options.tint || palette.aqua;
+    const alpha = options.alpha ?? 1;
+    const slices = options.slices || 30;
+    const t = options.t || 0;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = rgba(tint, .42);
+    ctx.shadowBlur = options.shadow ?? 38;
+    lensPath(ctx, x, y, rx, ry);
+    ctx.clip();
+    ctx.shadowBlur = 0;
+    const slice = (ry * 2) / slices;
+    for (let i = 0; i < slices; i++) {
+      const n = (i + .5) / slices * 2 - 1;
+      const dome = Math.max(0, 1 - n * n);
+      const bulge = dome * strength * rx;
+      const yLocal = y - ry + i * slice;
+      const sampleY = yLocal + slice * .5 + Math.sin(t * 5 + n * 2.1) * dome * 4;
+      const sx = x - rx - bulge * .52 + Math.sin(n * 3.2 + t * 1.4) * dome * 3;
+      const sw = 2 * rx + bulge * 1.04;
+      ctx.drawImage(source, sx * renderScale, sampleY * renderScale, sw * renderScale, (slice + 1) * renderScale, x - rx, yLocal, 2 * rx, slice + 1);
+    }
+    // A restrained chromatic edge pass reinforces the refractive rim.
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = alpha * .09;
+    ctx.drawImage(source, (x - rx - 8) * renderScale, (y - ry) * renderScale, (2 * rx) * renderScale, (2 * ry) * renderScale, x - rx + 5, y - ry, 2 * rx, 2 * ry);
+    ctx.globalCompositeOperation = 'source-over';
+    const inner = ctx.createRadialGradient(x - rx * .33, y - ry * .42, 4, x, y, Math.max(rx, ry));
+    inner.addColorStop(0, rgba(palette.white, .16));
+    inner.addColorStop(.28, rgba(tint, .025));
+    inner.addColorStop(.78, rgba(tint, .08));
+    inner.addColorStop(1, rgba(palette.ink, .18));
+    ctx.fillStyle = inner; ctx.fillRect(x - rx - 4, y - ry - 4, rx * 2 + 8, ry * 2 + 8);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.shadowColor = rgba(tint, .64); ctx.shadowBlur = 20;
+    lensPath(ctx, x, y, rx, ry);
+    ctx.strokeStyle = rgba(palette.white, .48); ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = rgba(tint, .68); ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x - rx * .06, y - ry * .05, rx * .78, ry * .78, -.36, Math.PI * 1.07, Math.PI * 1.67); ctx.strokeStyle = rgba(palette.white, .56); ctx.lineWidth = 5; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x + rx * .12, y + ry * .17, rx * .88, ry * .84, .22, -.14, .54); ctx.strokeStyle = rgba(palette.peach, .38); ctx.lineWidth = 2; ctx.stroke();
+    dot(ctx, x - rx * .38, y - ry * .5, 5, palette.white, .7, 12);
+    ctx.restore();
+  }
+
+  function glassRibbon(points, color, alpha = 1, width = 42, t = 0) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.shadowColor = rgba(color, .48); ctx.shadowBlur = 28;
+    ctx.strokeStyle = rgba(color, .16); ctx.lineWidth = width + 20; ctx.stroke();
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = rgba(palette.white, .22); ctx.lineWidth = width; ctx.stroke();
+    ctx.strokeStyle = rgba(color, .26); ctx.lineWidth = width - 12; ctx.stroke();
+    ctx.strokeStyle = rgba(palette.white, .58); ctx.lineWidth = 2; ctx.stroke();
+    const p = (Math.sin(t * 3 + .4) + 1) / 2;
+    ctx.globalAlpha = alpha * .5;
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = palette.white;
+    ctx.setLineDash([62, 180]); ctx.lineDashOffset = -p * 240;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function floatingGrain(alpha = .08, u = 0) {
+    // Deterministic micro-particles, never random per frame.
+    ctx.save(); ctx.globalAlpha = alpha;
+    for (let i = 0; i < 45; i++) {
+      const x = (i * 179 + 73) % W;
+      const y = (i * 317 + 149) % H;
+      const rr = 1 + (i % 3) * .5;
+      dot(ctx, x + Math.sin(u * TAU + i) * 4, y + Math.cos(u * TAU * .7 + i * .4) * 5, rr, i % 4 === 0 ? palette.aqua : palette.porcelain, .6);
+    }
+    ctx.restore();
+  }
+
+  function drawOpening(u) {
+    const a = fadeBand(u, 0, .19, .024);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    sectionMarker(1, 'İLK SİNYAL', 1);
+    text('Zihin,', 78, 310, 88, palette.porcelain, 700, 'left', 1, -2.5);
+    text('kötü olana', 78, 398, 88, palette.porcelain, 700, 'left', 1, -2.5);
+    text('neden takılır?', 78, 486, 88, palette.aqua, 700, 'left', 1, -2.5);
+    line(ctx, 80, 620, 438, 620, palette.peach, 3, .8);
+    paragraph('Çünkü beyin, bir tehdidi kaçırmanın bedelini göz ardı etmek istemez.', 80, 654, 690, 25, rgba(palette.porcelain, .77), 500, 1.35);
+    labelPill('DÜŞÜNCE ≠ GERÇEK', 80, 812, { color: palette.peach, border: rgba(palette.peach, .4), bg: rgba(palette.peach, .07), size: 15, tracking: 1.8 });
+    const p = easeInOut(phase(u, 0, .19));
+    const x = lerp(800, 280, p);
+    const y = 1040 + Math.sin(p * Math.PI) * 54;
+    refractiveLens(backCanvas, x, y, 184 + p * 30, 258 - p * 24, { strength: .28, tint: palette.aqua, alpha: .95, t: u });
+    curve(ctx, [[80, 1240], [290, 1330], [590, 1220], [950, 1334]], palette.white, 1, .25);
+    dot(ctx, 80, 1240, 5, palette.peach, .9, 12);
+    dot(ctx, 950, 1334, 5, palette.aqua, .9, 12);
+    text('sinyali fark et', 80, 1284, 16, rgba(palette.porcelain, .56), 600, 'left', 1, 2.2);
+    text('mesafeyi seç', 774, 1374, 16, rgba(palette.porcelain, .56), 600, 'left', 1, 2.2);
+    ctx.restore();
+  }
+
+  function drawThreat(u) {
+    const a = fadeBand(u, .12, .36, .03);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    sectionMarker(2, 'TARAMA / ALARM', 1);
+    text('Beyin,', 78, 292, 68, palette.porcelain, 700, 'left', 1, -1.5);
+    text('belirsizliği tarar.', 78, 362, 68, palette.peach, 700, 'left', 1, -1.5);
+    paragraph('Tanıdık bir tehlike, belirsiz bir iyilikten daha kolay dikkat çeker.', 80, 470, 760, 22, rgba(palette.porcelain, .7), 500, 1.4);
+    const p = easeInOut(phase(u, .12, .36));
+    const x = lerp(210, 820, p);
+    const y = 1000 + Math.sin(p * TAU) * 35;
+    refractiveLens(backCanvas, x, y, 166, 236, { strength: .36, tint: palette.peach, alpha: .94, t: u, shadow: 45 });
+    // crisp focus reticle sits above the lens, while the radar itself bends below it
+    ctx.save(); ctx.translate(x, y); ctx.rotate(-.15 + Math.sin(p * TAU) * .08);
+    ctx.strokeStyle = rgba(palette.white, .64); ctx.lineWidth = 2; ctx.setLineDash([18, 11]);
+    ctx.beginPath(); ctx.arc(0, 0, 105, 0, TAU); ctx.stroke();
+    line(ctx, -134, 0, -102, 0, palette.white, 2, .75); line(ctx, 102, 0, 134, 0, palette.white, 2, .75);
+    ctx.restore();
+    labelPill('DİKKAT', x - 66, y + 270, { color: palette.peach, border: rgba(palette.peach, .5), bg: rgba(palette.peach, .1), size: 14, tracking: 2.2 });
+    const tags = [['belirsizlik', 126, 774, palette.lavender], ['kontrol kaybı', 730, 790, palette.blue], ['yanlış gitme ihtimali', 130, 1350, palette.peach]];
+    tags.forEach(([str, tx, ty, col]) => labelPill(str, tx, ty, { color: col, border: rgba(col, .3), bg: rgba(col, .07), size: 14, padX: 13, padY: 8 }));
+    ctx.restore();
+  }
+
+  function drawBias(u) {
+    const a = fadeBand(u, .30, .55, .03);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    sectionMarker(3, 'AĞIRLIK / ODAK', 1);
+    text('Küçük bir', 78, 292, 64, palette.porcelain, 700, 'left', 1, -1.3);
+    text('tehdit sinyali,', 78, 358, 64, palette.peach, 700, 'left', 1, -1.3);
+    text('büyük görünebilir.', 78, 424, 64, palette.aqua, 700, 'left', 1, -1.3);
+    paragraph('Bu bir ölçüm değil; dikkatin nasıl büyütebildiğini gösteren bir model.', 80, 532, 720, 20, rgba(palette.porcelain, .6), 500, 1.4);
+    const p = easeInOut(phase(u, .30, .55));
+    const x = lerp(180, 830, p);
+    const y = 1000 + Math.sin(p * Math.PI) * 42;
+    refractiveLens(backCanvas, x, y, 215, 155, { strength: .32, tint: palette.lavender, alpha: .93, t: u, shadow: 42 });
+    // The scale remains sharp so the comparison is readable while the beam and dots refract underneath.
+    const scaleY = 1140 + Math.sin(p * TAU) * 30;
+    line(ctx, 205, scaleY, 865, scaleY, rgba(palette.white, .48), 4, .8);
+    dot(ctx, 540, scaleY + 160, 12, palette.lavender, .9, 16);
+    line(ctx, 540, scaleY, 540, scaleY + 160, palette.lavender, 2, .7);
+    dot(ctx, 235, scaleY, 24, palette.blue, .9, 16);
+    dot(ctx, 846, scaleY, 41, palette.peach, .96, 24);
+    text('işaret', 176, scaleY + 78, 14, rgba(palette.blue, .72), 700, 'left', 1, 2.2);
+    text('tehdit', 804, scaleY + 91, 14, rgba(palette.peach, .8), 700, 'left', 1, 2.2);
+    labelPill('ALGIDA BÜYÜME', 80, 1404, { color: palette.lavender, border: rgba(palette.lavender, .38), bg: rgba(palette.lavender, .08), size: 15, tracking: 1.8 });
+    text('Dikkat nereye giderse, dünya bir süre orada büyür.', 80, 1494, 20, rgba(palette.porcelain, .7), 500);
+    ctx.restore();
+  }
+
+  function drawLoop(u) {
+    const a = fadeBand(u, .49, .73, .03);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    sectionMarker(4, 'TEKRAR / DÖNGÜ', 1);
+    text('Düşünce,', 78, 292, 68, palette.porcelain, 700, 'left', 1, -1.5);
+    text('kendi izini derinleştirir.', 78, 362, 68, palette.lavender, 700, 'left', 1, -1.5);
+    paragraph('Olay → yorum → alarm → aynı olaya geri dönüş.', 80, 470, 760, 22, rgba(palette.porcelain, .68), 500, 1.4);
+    const p = phase(u, .49, .73);
+    const cx = 540, cy = 1050;
+    const ribbon = [[190, 1050], [330, 790], [690, 820], [890, 1050]];
+    glassRibbon(ribbon, palette.aqua, .76, 34, u);
+    glassRibbon([[890, 1050], [720, 1320], [350, 1300], [190, 1050]], palette.lavender, .6, 28, u + .4);
+    const lensA = (Math.sin(p * TAU) + 1) / 2;
+    refractiveLens(backCanvas, cx + Math.cos(p * TAU) * 328, cy + Math.sin(p * TAU) * 240, 125, 155, { strength: .25 + lensA * .12, tint: p < .5 ? palette.aqua : palette.peach, alpha: .92, t: u, shadow: 34 });
+    labelPill('OLAY', 475, 704, { color: palette.peach, border: rgba(palette.peach, .34), bg: rgba(palette.peach, .07), size: 14 });
+    labelPill('YORUM', 766, 965, { color: palette.lavender, border: rgba(palette.lavender, .34), bg: rgba(palette.lavender, .07), size: 14 });
+    labelPill('ALARM', 475, 1370, { color: palette.red, border: rgba(palette.red, .34), bg: rgba(palette.red, .07), size: 14 });
+    labelPill('TEKRAR', 142, 965, { color: palette.aqua, border: rgba(palette.aqua, .34), bg: rgba(palette.aqua, .07), size: 14 });
+    labelPill('DÖNGÜYÜ GÖR', 80, 1500, { color: palette.aqua, border: rgba(palette.aqua, .38), bg: rgba(palette.aqua, .07), size: 15, tracking: 1.7 });
+    text('Bir düşüncenin tekrarı, onun doğru olduğunu kanıtlamaz.', 80, 1590, 20, rgba(palette.porcelain, .68), 500);
+    ctx.restore();
+  }
+
+  function drawBreak(u) {
+    const a = fadeBand(u, .67, .91, .03);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    sectionMarker(5, 'MESAFE / SEÇİM', 1);
+    text('Döngüyü', 78, 292, 68, palette.porcelain, 700, 'left', 1, -1.5);
+    text('kırmak mümkün.', 78, 362, 68, palette.aqua, 700, 'left', 1, -1.5);
+    paragraph('Sinyali bastırmak yerine, onu fark edip bir sonraki adıma yönel.', 80, 470, 760, 22, rgba(palette.porcelain, .7), 500, 1.4);
+    const p = easeInOut(phase(u, .67, .91));
+    const lensX = lerp(210, 710, p);
+    const lensY = 1060 + Math.sin(p * Math.PI) * 20;
+    refractiveLens(backCanvas, lensX, lensY, 190 + 42 * p, 126, { strength: .24, tint: palette.aqua, alpha: .95, t: u, shadow: 42 });
+    // The loop's single path stretches into three distinct, readable choices.
+    const reveal = easeOut(phase(u, .72, .86));
+    const nodes = [
+      { x: 850, y: 790, col: palette.aqua, word: 'FARK ET', sub: 'Sinyali yakala' },
+      { x: 850, y: 1060, col: palette.blue, word: 'ADINI KOY', sub: 'Düşünceyi ayır' },
+      { x: 850, y: 1330, col: palette.peach, word: 'ADIM SEÇ', sub: 'Şimdi ne mümkün?' }
+    ];
+    nodes.forEach((n, i) => {
+      const yy = n.y + (1 - reveal) * (1060 - n.y);
+      line(ctx, lensX + 145, lensY + (i - 1) * 18, n.x - 55, yy, n.col, 2, .68 * reveal);
+      dot(ctx, n.x - 42, yy, 12 + reveal * 5, n.col, .9 * reveal, 18);
+      labelPill(n.word, n.x - 25, yy - 25, { color: n.col, border: rgba(n.col, .42), bg: rgba(n.col, .09), size: 15, tracking: 1.2 });
+      text(n.sub, n.x - 25, yy + 37, 15, rgba(palette.porcelain, .57), 500, 'left', reveal);
+    });
+    labelPill('DUYGU GERÇEK OLABİLİR', 80, 1470, { color: palette.peach, border: rgba(palette.peach, .38), bg: rgba(palette.peach, .07), size: 14, tracking: 1.25 });
+    text('Düşünce yine de bir emir değildir.', 80, 1560, 24, rgba(palette.porcelain, .78), 600);
+    ctx.restore();
+  }
+
+  function drawResolve(u) {
+    const a = fadeBand(u, .85, 1.02, .04);
+    if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a;
+    sectionMarker(5, 'SİNYALDEN SEÇİME', 1);
+    const p = easeInOut(phase(u, .85, 1));
+    const cx = 540, cy = 1050;
+    refractiveLens(backCanvas, cx, cy, 188 - p * 38, 245 - p * 42, { strength: .18 + p * .1, tint: palette.aqua, alpha: .9, t: u, shadow: 48 });
+    // A calm foreground locks the takeaway in place.
+    text('Düşünce', 78, 322, 68, palette.porcelain, 700, 'left', 1, -1.5);
+    text('bir alarmdır,', 78, 392, 68, palette.peach, 700, 'left', 1, -1.5);
+    text('emir değil.', 78, 462, 68, palette.aqua, 700, 'left', 1, -1.5);
+    paragraph('Sinyali gör. Mesafeyi seç. Bir sonraki adımı belirle.', 80, 570, 760, 23, rgba(palette.porcelain, .76), 500, 1.4);
+    const r = 300 + Math.sin(p * Math.PI) * 32;
+    ctx.strokeStyle = rgba(palette.aqua, .3); ctx.lineWidth = 2; ctx.setLineDash([8, 18]);
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]);
+    labelPill('ŞİMDİ', 482, 1370, { color: palette.aqua, border: rgba(palette.aqua, .45), bg: rgba(palette.aqua, .1), size: 16, tracking: 2.5 });
+    text('NEDEN KÖTÜ ŞEYLERİ DAHA ÇOK DÜŞÜNÜRÜZ?', 540, 1510, 16, rgba(palette.porcelain, .52), 700, 'center', 1, 2.2);
+    line(ctx, 360, 1570, 720, 1570, palette.aqua, 1, .45);
+    text('DİKKATİNİ GERİ AL', 540, 1610, 14, rgba(palette.porcelain, .62), 700, 'center', 1, 3.1);
+    ctx.restore();
+  }
+
+  function drawTransitions(u) {
+    const boundaries = [.12, .30, .49, .67, .85];
+    boundaries.forEach((at, i) => {
+      const q = (u - at) / .085;
+      if (q <= 0 || q >= 1) return;
+      const pulse = Math.sin(q * Math.PI);
+      const x = lerp(-160, W + 160, easeInOut(q));
+      const y = 660 + i * 100 + Math.sin(q * Math.PI) * 180;
+      refractiveLens(backCanvas, x, y, 76 + pulse * 28, 210 + pulse * 42, { strength: .36, tint: i % 2 ? palette.aqua : palette.peach, alpha: pulse * .55, t: u, slices: 22, shadow: 22 });
+      line(ctx, x - 76, y - 230, x + 76, y - 230, palette.white, 1, pulse * .42);
+    });
+  }
+
+  function drawVignette() {
+    const g = ctx.createRadialGradient(W / 2, H / 2, 540, W / 2, H / 2, 1120);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(.72, 'rgba(2,6,15,.08)');
+    g.addColorStop(1, 'rgba(1,4,11,.64)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    line(ctx, 26, 26, W - 26, 26, palette.white, 1, .12);
+    line(ctx, 26, H - 26, W - 26, H - 26, palette.white, 1, .12);
+  }
+
+  function renderAt(seconds) {
+    const t = clamp(Number(seconds) || 0, 0, state.duration || PROJECT_CONFIG.durationWithoutVoiceover);
+    const u = clamp(t / Math.max(.001, state.duration || PROJECT_CONFIG.durationWithoutVoiceover));
+    renderUnderlay(u);
+    ctx.clearRect(0, 0, W, H);
+    ctx.drawImage(backCanvas, 0, 0, W, H);
+    drawOpening(u);
+    drawThreat(u);
+    drawBias(u);
+    drawLoop(u);
+    drawBreak(u);
+    drawResolve(u);
+    drawTransitions(u);
+    floatingGrain(.065, u);
+    drawVignette();
+    return canvas;
+  }
+
+  window.renderAt = renderAt;
+  window.seek = function seek(seconds) {
+    state.current = clamp(Number(seconds) || 0, 0, state.duration);
+    renderAt(state.current);
+    if (!state.exporting && audio.readyState >= 1 && Math.abs(audio.currentTime - state.current) > .08) {
+      try { audio.currentTime = state.current; } catch (_) {}
+    }
+    updateUI();
+  };
+
+  // ------------------------------------------------------------------
+  // Playback and Web Audio: preview audio is kept on a single shared bus.
+  // The canvas remains the only visual capture surface.
+  // ------------------------------------------------------------------
+  let audioContext = null;
+  let audioSource = null;
+  let audioDestination = null;
+  let masterBus = null;
+  let voiceBus = null;
+  let musicBus = null;
+  let sfxBus = null;
+  let musicNodes = [];
+  let musicStarted = false;
+
+  async function ensureAudioGraph() {
+    if (!PROJECT_CONFIG.voiceover && !PROJECT_CONFIG.backgroundMusic && !PROJECT_CONFIG.soundEffects) return null;
+    if (!audioContext) {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      audioDestination = audioContext.createMediaStreamDestination();
+      masterBus = audioContext.createGain(); masterBus.gain.value = .78;
+      voiceBus = audioContext.createGain(); voiceBus.gain.value = state.voiceVolume;
+      musicBus = audioContext.createGain(); musicBus.gain.value = state.musicOn ? .15 : 0;
+      sfxBus = audioContext.createGain(); sfxBus.gain.value = state.sfxOn ? .28 : 0;
+      masterBus.connect(audioContext.destination);
+      masterBus.connect(audioDestination);
+      if (PROJECT_CONFIG.voiceover) {
+        try {
+          audioSource = audioContext.createMediaElementSource(audio);
+          audioSource.connect(voiceBus); voiceBus.connect(masterBus);
+        } catch (_) {
+          // A browser may have already attached the element to another graph.
+          audioSource = null;
+        }
+      }
+      musicBus.connect(masterBus); sfxBus.connect(masterBus);
+      startMusic();
+    }
+    if (audioContext.state === 'suspended') await audioContext.resume();
+    return audioContext;
+  }
+
+  function startMusic() {
+    if (musicStarted || !audioContext) return;
+    musicStarted = true;
+    const now = audioContext.currentTime;
+    const pad = audioContext.createOscillator();
+    const pad2 = audioContext.createOscillator();
+    const low = audioContext.createOscillator();
+    const filter = audioContext.createBiquadFilter();
+    const gain = audioContext.createGain();
+    const gain2 = audioContext.createGain();
+    const lowGain = audioContext.createGain();
+    pad.type = 'sine'; pad.frequency.value = 146.83;
+    pad2.type = 'triangle'; pad2.frequency.value = 220;
+    low.type = 'sine'; low.frequency.value = 73.42;
+    filter.type = 'lowpass'; filter.frequency.value = 1200; filter.Q.value = .4;
+    gain.gain.value = .055; gain2.gain.value = .025; lowGain.gain.value = .028;
+    pad.connect(filter); pad2.connect(filter); filter.connect(gain); gain.connect(musicBus);
+    low.connect(lowGain); lowGain.connect(musicBus);
+    [pad, pad2, low].forEach(node => { node.start(now); musicNodes.push(node); });
+    // a slow, deterministic filter breath keeps the bed musical without buzzing
+    const lfo = audioContext.createOscillator(); const lfoGain = audioContext.createGain();
+    lfo.type = 'sine'; lfo.frequency.value = .07; lfoGain.gain.value = 280; lfo.connect(lfoGain); lfoGain.connect(filter.frequency); lfo.start(now); musicNodes.push(lfo);
+  }
+
+  function playSfx(kind = 'glint') {
+    if (!audioContext || !state.sfxOn) return;
+    const now = audioContext.currentTime;
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const filter = audioContext.createBiquadFilter();
+    const base = kind === 'merge' ? 392 : kind === 'settle' ? 261.63 : 620;
+    osc.type = kind === 'sweep' ? 'sine' : 'triangle';
+    osc.frequency.setValueAtTime(base, now);
+    osc.frequency.exponentialRampToValueAtTime(base * (kind === 'sweep' ? 1.8 : 1.28), now + .26);
+    filter.type = 'lowpass'; filter.frequency.setValueAtTime(1800, now); filter.frequency.exponentialRampToValueAtTime(480, now + .38);
+    gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.12, now + .012); gain.gain.exponentialRampToValueAtTime(.0001, now + .46);
+    osc.connect(filter); filter.connect(gain); gain.connect(sfxBus); osc.start(now); osc.stop(now + .5);
+  }
+
+  const sfxMarkers = [
+    [.055, 'sweep'], [.145, 'glint'], [.315, 'merge'], [.505, 'glint'], [.695, 'merge'], [.875, 'settle']
+  ];
+  function resetSfxCursor() {
+    state.nextSfx = sfxMarkers.findIndex(([at]) => at * state.duration > state.current + .03);
+    if (state.nextSfx < 0) state.nextSfx = sfxMarkers.length;
+  }
+  function serviceSfx() {
+    if (!state.playing || state.exporting || !audioContext || !state.sfxOn) return;
+    while (state.nextSfx < sfxMarkers.length && state.current >= sfxMarkers[state.nextSfx][0] * state.duration) {
+      playSfx(sfxMarkers[state.nextSfx][1]); state.nextSfx++;
+    }
+  }
+
+  async function play() {
+    if (state.current >= state.duration - .02) state.current = 0;
+    await ensureAudioGraph();
+    state.playing = true;
+    resetSfxCursor();
+    if (PROJECT_CONFIG.voiceover && audio.readyState >= 2) {
+      try { audio.currentTime = state.current; await audio.play(); } catch (_) {}
+    }
+    playButton.textContent = 'Ⅱ';
+    statusEl.textContent = 'Oynatılıyor — görsel zaman çizgisi anlatımla eşleniyor.';
+  }
+  function pause() {
+    state.playing = false;
+    audio.pause();
+    playButton.textContent = '▶';
+    statusEl.textContent = 'Duraklatıldı.';
+  }
+
+  function updateUI() {
+    timeline.max = state.duration.toFixed(3);
+    timeline.value = state.current.toFixed(3);
+    timeLabel.textContent = `${fmtTime(state.current)} / ${fmtTime(state.duration)}`;
+    if (state.muted) muteButton.textContent = '×'; else muteButton.textContent = '◉';
+    if (voiceBus) voiceBus.gain.value = state.muted ? 0 : state.voiceVolume;
+  }
+
+  let lastNow = performance.now();
+  function frame(now) {
+    const dt = Math.min(.1, (now - lastNow) / 1000); lastNow = now;
+    if (state.playing && !state.exporting) {
+      if (PROJECT_CONFIG.voiceover && audio.readyState >= 2 && !audio.paused && Number.isFinite(audio.currentTime)) state.current = audio.currentTime;
+      else state.current += dt;
+      if (state.current >= state.duration) { state.current = state.duration; pause(); }
+      serviceSfx();
+    }
+    renderAt(state.current);
+    updateUI();
+    requestAnimationFrame(frame);
+  }
+
+  $('restart').addEventListener('click', () => { pause(); window.seek(0); resetSfxCursor(); });
+  playButton.addEventListener('click', () => state.playing ? pause() : play());
+  timeline.addEventListener('input', (event) => { pause(); window.seek(Number(event.target.value)); resetSfxCursor(); });
+  muteButton.addEventListener('click', () => { state.muted = !state.muted; updateUI(); });
+  musicToggle.addEventListener('click', async () => { await ensureAudioGraph(); state.musicOn = !state.musicOn; musicBus.gain.value = state.musicOn ? .15 : 0; musicToggle.classList.toggle('active', state.musicOn); });
+  sfxToggle.addEventListener('click', async () => { await ensureAudioGraph(); state.sfxOn = !state.sfxOn; sfxBus.gain.value = state.sfxOn ? .28 : 0; sfxToggle.classList.toggle('active', state.sfxOn); });
+  voiceVolume.addEventListener('input', (event) => { state.voiceVolume = Number(event.target.value); updateUI(); });
+  $('voiceFile').addEventListener('change', (event) => {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    if (state.audioObjectUrl) URL.revokeObjectURL(state.audioObjectUrl);
+    state.audioObjectUrl = URL.createObjectURL(file);
+    pause(); audio.src = state.audioObjectUrl; audio.load();
+    statusEl.textContent = 'Yeni anlatım yükleniyor…';
+  });
+  audio.addEventListener('loadedmetadata', () => {
+    if (!urlParams.has('duration') && Number.isFinite(audio.duration) && audio.duration > 0) state.duration = audio.duration;
+    state.audioReady = true;
+    readyText.textContent = 'voiceover hazır';
+    statusEl.textContent = `Anlatım hazır — ${fmtTime(state.duration)} master clock.`;
+    updateUI();
+  });
+  audio.addEventListener('error', () => {
+    readyText.textContent = 'voiceover dosyası bekleniyor';
+    statusEl.textContent = 'Anlatım dosyası yüklenemedi; dosya seçiciyle bir ses ekleyebilirsiniz.';
+  });
+
+  // Browser recording. MP4 is selected only if the browser advertises an actual MP4 recorder;
+  // otherwise the file is truthfully downloaded as WebM rather than being renamed.
+  function pickMime() {
+    const candidates = ['video/mp4;codecs="avc1.4d401f,mp4a.40.2"', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'];
+    return candidates.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+  }
+  const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+  async function exportVideo() {
+    if (state.exporting) return;
+    const mime = pickMime();
+    if (!mime) { statusEl.textContent = 'Bu tarayıcıda MediaRecorder kullanılamıyor.'; return; }
+    state.exporting = true; pause(); await ensureAudioGraph();
+    const stream = canvas.captureStream(PROJECT_CONFIG.fps);
+    if (audioDestination) audioDestination.stream.getAudioTracks().forEach(track => stream.addTrack(track));
+    const chunks = [];
+    const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 10_000_000, audioBitsPerSecond: 160_000 });
+    recorder.ondataavailable = (event) => { if (event.data && event.data.size) chunks.push(event.data); };
+    const stopped = new Promise(resolve => { recorder.onstop = resolve; });
+    const wasMuted = state.muted;
+    state.muted = false; updateUI(); resetSfxCursor(); window.seek(0);
+    recorder.start(1000);
+    if (PROJECT_CONFIG.voiceover && audio.readyState >= 2) { try { audio.currentTime = 0; await audio.play(); } catch (_) {} }
+    const frames = Math.ceil(state.duration * PROJECT_CONFIG.fps);
+    const started = performance.now();
+    for (let i = 0; i < frames; i++) {
+      window.seek(i / PROJECT_CONFIG.fps);
+      state.current = i / PROJECT_CONFIG.fps;
+      serviceSfx();
+      await wait(1000 / PROJECT_CONFIG.fps);
+    }
+    audio.pause(); recorder.stop(); await stopped;
+    const extension = mime.startsWith('video/mp4') ? 'mp4' : 'webm';
+    const blob = new Blob(chunks, { type: mime });
+    const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `liquid-thoughts.${extension}`; link.click();
+    URL.revokeObjectURL(link.href);
+    state.exporting = false; state.muted = wasMuted; state.current = 0; window.seek(0);
+    statusEl.textContent = mime.startsWith('video/mp4') ? 'MP4 dışa aktarıldı.' : 'Tarayıcı MP4 kaydetmiyor; WebM dışa aktarıldı. Yerel render MP4 üretir.';
+    void started;
+  }
+  exportButton.addEventListener('click', exportVideo);
+
+  // Initial deterministic frame and ready flag for the headless renderer.
+  renderAt(0);
+  updateUI();
+  window.__READY__ = true;
+  if (!renderMode) requestAnimationFrame(frame);
+  </script>
+</body>
+</html>
